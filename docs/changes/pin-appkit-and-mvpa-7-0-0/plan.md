@@ -30,6 +30,7 @@ A new app pins both gems to tag `7.0.0`. Its `ApplicationController` includes `A
 - Change the printed next-steps line that says `bundle update appkit` delivers engine fixes.
 - Document that the appkit generator supplies `dependabot-automerge.yml` and `ci.yml`.
 - Replace the `bundle update appkit` advice in the docs with "move the pinned tag".
+- Delete the unused `template/theme_system.rb` so `test_deleted_template_files_are_gone` passes, and remove the matching gotcha from `AGENTS.md`. Nothing applies or references the file (checked with `grep`).
 - Add one `UPGRADING.md` chapter: pin both gems, copy `dependabot-automerge.yml` by hand.
 
 ## Out of scope
@@ -37,7 +38,6 @@ A new app pins both gems to tag `7.0.0`. Its `ApplicationController` includes `A
 - Redesigning layouts around appkit's rail and hub column.
 - Changing the `appkit:install` call or its `--force` flag.
 - Writing a template-owned copy of the auto-merge workflow.
-- Fixing `test_deleted_template_files_are_gone` and deleting `template/theme_system.rb`.
 - Repository settings that the auto-merge workflow needs in a generated app.
 
 ## Acceptance criteria
@@ -54,6 +54,9 @@ A new app pins both gems to tag `7.0.0`. Its `ApplicationController` includes `A
 - Pin both gems to tag `7.0.0` — both projects ask apps to pin a semver tag.
 - Deliver autonomously, with no Codex review — Etienne chose it; the diff is a few lines.
 - Write the `UPGRADING.md` chapter for old apps (pin and copy the workflow) — Etienne chose it over skipping the chapter.
+
+- Fix the pre-existing red test inside this PR, by deleting `template/theme_system.rb` — Etienne chose it over a separate branch (2026-12-03).
+- Prove callback order with a throwaway `rails new` from the template — Etienne chose it over the anchor-string test alone (2026-12-03).
 
 ## Open questions
 
@@ -108,6 +111,8 @@ Not affected: the template adds no query and no loop.
 - `test/appkit_template_test.rb` — replace the include assertion with a refusal of a second include.
 - `README.md`, `CSS_GUIDE.md`, `TEMPLATE_STRUCTURE.md` — pinning advice and the workflow source.
 - `UPGRADING.md` — new chapter.
+- `template/theme_system.rb` — deleted, unused.
+- `AGENTS.md` — remove the gotcha about the failing test.
 
 ## Order of work
 
