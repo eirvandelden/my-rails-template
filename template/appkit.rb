@@ -206,8 +206,8 @@ gsub_file "app/assets/stylesheets/application.css", '@import url("mvpa/mvpa.css"
 CSS
 
 # Layout wiring: theme attributes + appkit's own PWA meta tags/flash partial,
-# replacing the home-grown ThemeHelper/flash markup theme_system.rb/home.rb
-# used to render. Full rewrites (not surgical patches) to keep this robust
+# replacing the home-grown ThemeHelper and flash markup the old theme and
+# home modules used to render. Full rewrites (not surgical patches) to keep this robust
 # regardless of exact prior indentation.
 remove_file "app/views/layouts/application.html.erb"
 create_file "app/views/layouts/application.html.erb", <<~ERB
