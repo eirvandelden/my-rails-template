@@ -6,11 +6,11 @@ gsub_file "Gemfile", /source "https:\/\/rubygems.org"/, 'source "https://gem.coo
 # bcrypt for has_secure_password
 gem "bcrypt"
 
-# MVPA.css - Classless CSS framework
-gem "mvpa-css", github: "eirvandelden/mvpa.css"
+# MVPA.css - Classless CSS framework (pinned to a semver tag, as is appkit)
+gem "mvpa-css", github: "eirvandelden/mvpa.css", tag: "7.0.0"
 
 # Appkit - session auth, PWA/push, and theme/preferences (see template/appkit.rb)
-gem "appkit", github: "eirvandelden/appkit"
+gem "appkit", github: "eirvandelden/appkit", tag: "7.0.0"
 
 # Development and test gems
 gem_group :development, :test do
