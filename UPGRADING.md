@@ -127,15 +127,25 @@ Applies to apps upgraded to appkit that track the default branch of `appkit` and
 
 2. Make sure `ApplicationController` includes `Appkit::Authentication` once, above `before_action :set_locale`. Remove a duplicate include.
 
-3. Copy the Dependabot auto-merge workflow from the appkit tag. Do not re-run `appkit:install`: it overwrites host files.
+3. Add the Dependabot auto-merge caller workflow, the one the appkit generator writes. Do not re-run `appkit:install`: it overwrites host files. Save this as `.github/workflows/dependabot-automerge.yml`:
 
-   ```bash
-   mkdir -p .github/workflows
-   gh api repos/eirvandelden/appkit/contents/.github/workflows/dependabot-automerge.yml?ref=7.0.0 \
-     --jq .content | base64 -d > .github/workflows/dependabot-automerge.yml
+   ```yaml
+   name: Dependabot auto-merge
+   on:
+     pull_request_target:
+       branches: [main]
+       types: [opened, reopened, synchronize]
+   permissions:
+     contents: write
+     pull-requests: write
+   jobs:
+     automerge:
+       uses: eirvandelden/appkit/.github/workflows/dependabot-automerge.yml@7
+       with:
+         merge_method: merge
    ```
 
-   Review the file before you commit it. A generated app gets the same workflow from the generator template.
+   The `@7` is the major version of the appkit tag you pinned. It calls appkit's reusable workflow, so do not copy that file itself.
 
 From now on, move the `tag:` to take engine fixes.
 
