@@ -106,7 +106,9 @@ To customize the template, simply edit the relevant module files:
 - **Add/remove gems**: Edit `template/gems.rb`
 - **Modify authentication, PWA/push, or theme/preferences wiring**: Edit `template/appkit.rb` - the auth/theme
   logic itself lives in the [appkit](https://github.com/eirvandelden/appkit) gem, not this repo, so engine fixes
-  arrive via `bundle update appkit` in generated apps without a template change
+  arrive in generated apps by moving the pinned `tag:` of `appkit` (and `mvpa-css`) in the Gemfile, without a
+  template change. The appkit install generator also supplies `.github/workflows/ci.yml` and
+  `.github/workflows/dependabot-automerge.yml`; this template writes no workflow file of its own
 - **Change CSS setup**: Edit `template/css.rb`
 - **Skip features**: Comment out `apply` calls in `template.rb`
 

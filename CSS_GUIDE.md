@@ -22,7 +22,7 @@ MVPA.css is installed as a gem:
 
 ```ruby
 # Gemfile
-gem "mvpa-css", github: "eirvandelden/mvpa.css"
+gem "mvpa-css", github: "eirvandelden/mvpa.css", tag: "7.0.0"
 ```
 
 Generated apps include it via `app/assets/stylesheets/application.css`:
@@ -32,6 +32,8 @@ Generated apps include it via `app/assets/stylesheets/application.css`:
 ```
 
 ### Updating
+
+The gem is pinned to a semver tag. To update, move the `tag:` in the Gemfile, then run:
 
 ```bash
 bundle update mvpa-css

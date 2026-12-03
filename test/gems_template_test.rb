@@ -52,6 +52,16 @@ class GemsTemplateTest < Minitest::Test
     end
   end
 
+  def test_gemfile_pins_appkit_and_mvpa_css_to_tag_7_0_0
+    appkit = recorder.find("appkit")
+    mvpa_css = recorder.find("mvpa-css")
+
+    assert_equal "eirvandelden/appkit", appkit.options[:github]
+    assert_equal "eirvandelden/mvpa.css", mvpa_css.options[:github]
+    assert_equal "7.0.0", appkit.options[:tag]
+    assert_equal appkit.options[:tag], mvpa_css.options[:tag]
+  end
+
   private
 
   def recorder
