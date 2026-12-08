@@ -1,8 +1,8 @@
 # Wires the app onto the appkit engine (github.com/eirvandelden/appkit):
 # session auth, PWA/push, and theme/preferences. Replaces what used to be
 # hand-rolled here (and drifted across every app that copied it) with a
-# shared, versioned dependency - `bundle update appkit` now carries fixes
-# forward instead of a template edit.
+# shared, versioned dependency - moving the pinned tag in the Gemfile now
+# carries fixes forward instead of a template edit.
 
 say "Wiring up the appkit engine...", :blue
 
@@ -103,31 +103,35 @@ gsub_file "config/routes.rb",
   "  mount Appkit::Engine => \"/\"\n\n"
 
 # Appkit::SessionsController/PreferencesController/etc. work via the host's
-# own ApplicationController by constant lookup, not an explicit include - but
-# Appkit::Authentication (before_action :require_authentication, helper_method
-# :signed_in?) does need including, same as Authorization already is.
+# own ApplicationController by constant lookup, not an explicit include. The
+# appkit:install generator already adds `include Appkit::Authentication`
+# (before_action :require_authentication, helper_method :signed_in?) itself,
+# so the template must not add a second one.
 #
 # Appkit::Authentication restores Current.user but deliberately does not
 # touch I18n.locale/Time.zone - it's host-app state, not auth state, and
 # every other app built on this engine sets it here the same way. Without
 # this, a signed-in user's locale/timezone preference (editable via
-# appkit's preferences page) has no effect on anything.
-inject_into_class "app/controllers/application_controller.rb", "ApplicationController", <<~RUBY
-  include Appkit::Authentication
+# appkit's preferences page) has no effect on anything. The callbacks go
+# right after the generator's include line, so they run after authentication
+# has restored Current.user.
+inject_into_file "app/controllers/application_controller.rb", after: /^\s*include Appkit::Authentication\n/ do
+  <<~RUBY.indent(2)
 
-  before_action :set_locale
-  around_action :set_time_zone, if: -> { Current.user }
+    before_action :set_locale
+    around_action :set_time_zone, if: -> { Current.user }
 
-  private
+    private
 
-  def set_locale
-    I18n.locale = Current.user&.locale || I18n.default_locale
-  end
+    def set_locale
+      I18n.locale = Current.user&.locale || I18n.default_locale
+    end
 
-  def set_time_zone(&block)
-    Time.use_zone(Current.user.time_zone, &block)
-  end
-RUBY
+    def set_time_zone(&block)
+      Time.use_zone(Current.user.time_zone, &block)
+    end
+  RUBY
+end
 
 # Configuration - fill in the placeholders below for your app.
 create_file "config/initializers/appkit.rb", <<~RUBY
@@ -202,8 +206,8 @@ gsub_file "app/assets/stylesheets/application.css", '@import url("mvpa/mvpa.css"
 CSS
 
 # Layout wiring: theme attributes + appkit's own PWA meta tags/flash partial,
-# replacing the home-grown ThemeHelper/flash markup theme_system.rb/home.rb
-# used to render. Full rewrites (not surgical patches) to keep this robust
+# replacing the home-grown ThemeHelper and flash markup the old theme and
+# home modules used to render. Full rewrites (not surgical patches) to keep this robust
 # regardless of exact prior indentation.
 remove_file "app/views/layouts/application.html.erb"
 create_file "app/views/layouts/application.html.erb", <<~ERB
@@ -343,4 +347,4 @@ say "    1. Edit config/initializers/appkit.rb: app_name, brand_color, first_run
 say "    2. Replace public/icon.svg with real artwork, or re-run the rsvg-convert commands above", :white
 say "    3. Generate VAPID keys for web push: bin/rails appkit:vapid_keys", :white
 say "       then paste the printed credentials.yml.enc snippet via bin/rails credentials:edit", :white
-say "    4. Engine fixes now arrive via `bundle update appkit`, no template edit needed", :white
+say "    4. Engine fixes arrive by moving the pinned tag of appkit in the Gemfile, no template edit needed", :white

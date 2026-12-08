@@ -26,6 +26,5 @@ ruby test/appkit_template_test.rb
 
 ## Gotchas
 
-- `test/appkit_template_test.rb#test_deleted_template_files_are_gone` currently fails: it expects `template/theme_system.rb` deleted (superseded by the `appkit` engine) but the file is still present. Pre-existing, not caused by this change — don't "fix" it by deleting the file without checking whether `theme_system.rb` is still referenced elsewhere first.
 - Editing a `template/*.rb` file changes what new apps generate, not this repo's own behavior — there's nothing to `bin/rails` here.
 - `template/appkit.rb` only wires the engine in; auth/theme/PWA logic itself lives in the `appkit` gem and is fixed there, not here.

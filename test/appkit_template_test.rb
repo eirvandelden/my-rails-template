@@ -64,8 +64,24 @@ class AppkitTemplateTest < Minitest::Test
     assert_match(/mount Appkit::Engine/, appkit_rb)
   end
 
-  def test_application_controller_includes_appkit_authentication
-    assert_match(/include Appkit::Authentication/, appkit_rb)
+  def test_application_controller_leaves_the_authentication_include_to_the_generator
+    refute_match(/^\s*include Appkit::Authentication\s*$/, injected_controller_block)
+    assert_match(/generator/, appkit_rb[/# Appkit::SessionsController.*?inject_into_/m])
+  end
+
+  def test_application_controller_callbacks_follow_the_generators_authentication_include
+    assert_match(/inject_into_file "app\/controllers\/application_controller\.rb"/, appkit_rb)
+    assert_match(/after: \/\^\\s\*include Appkit::Authentication\\n\//, appkit_rb)
+  end
+
+  def test_next_steps_tell_the_user_to_move_the_pinned_tag
+    refute_match(/`bundle update appkit`/, appkit_rb[/say "    4\..*/])
+    assert_match(/say "    4\. .*pinned tag/, appkit_rb)
+  end
+
+  def test_template_leaves_the_generators_workflow_files_alone
+    refute_match(/dependabot-automerge/, appkit_rb.gsub(/^\s*#.*$/, ""))
+    refute_match(/\.github\/workflows/, appkit_rb.gsub(/^\s*#.*$/, ""))
   end
 
   def test_authorization_module_no_longer_references_the_deleted_authentication_concern
@@ -126,6 +142,10 @@ class AppkitTemplateTest < Minitest::Test
 
   def template_rb
     @template_rb ||= File.read("template.rb")
+  end
+
+  def injected_controller_block
+    appkit_rb[/inject_into_file "app\/controllers\/application_controller\.rb".*?^RUBY$/m].to_s
   end
 
   def appkit_rb

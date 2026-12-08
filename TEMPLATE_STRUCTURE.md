@@ -138,7 +138,7 @@ end
 | `seeds.rb`          | Default user accounts               | ~20   |
 | `finish.rb`         | Migrations, seeds, git, success msg | ~50   |
 
-The actual auth/theme *logic* lives in the [appkit](https://github.com/eirvandelden/appkit) gem, not this repo - `appkit.rb` only wires a freshly-generated app onto it (Gemfile entry, routes mount, initializer, model includes, JS/CSS glue). Engine fixes reach generated apps via `bundle update appkit`, no template change required.
+The actual auth/theme *logic* lives in the [appkit](https://github.com/eirvandelden/appkit) gem, not this repo - `appkit.rb` only wires a freshly-generated app onto it (Gemfile entry, routes mount, initializer, model includes, JS/CSS glue). Both `appkit` and `mvpa-css` are pinned to a semver tag in `gems.rb`; engine fixes reach generated apps by moving that tag, no template change required. The `appkit:install` generator adds `include Appkit::Authentication` to `ApplicationController` and copies `.github/workflows/ci.yml` and `.github/workflows/dependabot-automerge.yml`; the template only injects the locale and time zone callbacks after that include and writes no workflow file.
 
 Total: ~1,160 lines spread across focused files instead of one 1,160-line file.
 
