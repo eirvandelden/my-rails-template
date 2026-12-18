@@ -25,6 +25,7 @@ class ConfigRecorder
 
   def append_to_file(*); end
 
+  #: (String, **untyped) -> void
   def environment(data, **)
     @environments << data
   end
