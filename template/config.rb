@@ -1,5 +1,10 @@
 # Configuration files
 
+# Record which template version generated the app
+template_version = File.read(File.expand_path("../VERSION", __dir__)).strip
+environment %(config.x.template_version = "#{template_version}")
+say "  ✓ Recorded template version #{template_version}", :green
+
 # Create symlink to agents.md from dotfiles
 say "🔗 Creating agents.md symlink...", :blue
 run "ln -sf ~/Developer/dotfiles/AGENTS.md agents.md"
