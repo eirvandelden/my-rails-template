@@ -2,7 +2,7 @@
 
 Versions follow semver, as plain `X.Y.Z` tags with no `v` prefix. Every merge to `main` releases one version.
 
-A generated app records the template version it came from as `config.x.template_version` in `config/application.rb`. An app generated before 3.1.0 has no such line. Add it by hand: `config.x.template_version = "3.0.0"`, with the version of the last upgrade you applied.
+A generated app records the template version it came from as `config.x.template_version` in `config/application.rb`. An app generated before 3.1.0 has no such line. Add it by hand: `config.x.template_version = "3.0.0"`, with the version of the last upgrade you applied. An app that never applied an upgrade uses the newest version dated on or before the day it was generated; an app generated before 1.0.0 starts below it and applies every section.
 
 Apply only the sections newer than your app's template version, oldest first. Work on a branch and commit before each section.
 
@@ -104,7 +104,7 @@ Deploy only after reviewing the diff and confirming the relevant flow in develop
 - **Session expiry** — stale sessions expire through a recurring job.
 
 ### Upgrading
-1. Applies to apps using this template's old local authentication, preferences, sessions, and theme code. Review the migration before applying it. `template/appkit.rb` rewrites models, layouts, routes, JavaScript, and CSS.
+1. Skip every step the app already has: an app that already uses appkit starts at step 4, so `appkit:install` never overwrites its host files. Applies to apps using this template's old local authentication, preferences, sessions, and theme code. Review the migration before applying it. `template/appkit.rb` rewrites models, layouts, routes, JavaScript, and CSS.
 
    ```bash
    git show 7883628 -- template/appkit.rb template.rb template/gems.rb
