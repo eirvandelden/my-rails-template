@@ -1,0 +1,8 @@
+#!/usr/bin/env ruby
+require_relative "semver"
+
+begin
+  puts "#{Semver::Repository.new.fragments.size} changelog fragments are valid"
+rescue Semver::Fragment::Invalid => error
+  abort error.message
+end
