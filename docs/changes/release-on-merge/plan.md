@@ -269,6 +269,7 @@ Not checked: the repository has no Steepfile; signatures are inline RBS comments
 - Chapters 5d4f16c, 71d332e and 1ef40f9 merge into one 1.0.0 section dated 2026-07-21. Every retroactive Upgrading section is rewritten into the fragment step format: unnumbered paragraphs and column-0 `Verify:` fences become numbered steps with indented continuation lines and fences. Every SHA reference is rewritten, in commands and prose (`git show 5d4f16c -- …` becomes `git show 7883628 -- …`; "upgraded to appkit by 5d4f16c" becomes "upgraded to appkit by 1.0.0"). 2.0.0 (2026-11-06) holds the RuboCop chapter, 3.0.0 (2026-12-08) the pin chapter. The "After every chapter" text moves into the `CHANGELOG.md` header.
 - `config.x.template_version` is written by `template/config.rb`, the module that already owns app-level configuration and has a recorder test.
 - Retroactive tags are lightweight tags, like mvpa.css's, pushed by the coordinator with `git push origin <sha>:refs/tags/<tag>` after the review closes and before `deliver`; the plan's table is the approved one, so no stage waits for Etienne.
+- Departure found while building: `Repository` (generic) names `Stamp::VERSION_PATH`, so the generic-files test forbids the quoted filename `"VERSION"` instead of the bare word `VERSION`.
 
 ## Integration points
 
