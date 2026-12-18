@@ -6,7 +6,6 @@ class ChangelogUpgradingTest < Minitest::Test
   ROOT = File.expand_path("..", __dir__)
   RETROACTIVE = { "3.0.0" => "2026-12-08", "2.0.0" => "2026-11-06", "1.0.0" => "2026-07-21" }.freeze
   UPGRADING_LINK = %r{\]\((?:\./)?UPGRADING\.md|^\s*\[[^\]]+\]:\s*(?:\./)?UPGRADING\.md}
-  UPGRADING_LINK = %r{\]\((?:\./)?UPGRADING\.md|^\s*\[[^\]]+\]:\s*(?:\./)?UPGRADING\.md}
 
   def test_every_heading_holds_a_version_and_a_date
     headings.each { |heading| assert_match(/\A## \d+\.\d+\.\d+ - \d{4}-\d{2}-\d{2}\z/, heading) }
