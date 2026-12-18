@@ -51,7 +51,7 @@ rails new myapp -m https://raw.githubusercontent.com/YOUR_USERNAME/my-rails-temp
 
 ### For Existing Applications
 
-For versioned upgrades to an existing Rails app, see [UPGRADING.md](UPGRADING.md).
+For versioned upgrades to an existing Rails app, see [CHANGELOG.md](CHANGELOG.md).
 
 ## Template Structure
 
@@ -138,7 +138,7 @@ The template creates two default users:
 ## Documentation
 
 - [CSS_GUIDE.md](CSS_GUIDE.md) - Complete CSS system guide with Selenized themes
-- [UPGRADING.md](UPGRADING.md) - Versioned template upgrades
+- [CHANGELOG.md](CHANGELOG.md) - Releases and versioned template upgrades
 - [TEMPLATE_STRUCTURE.md](TEMPLATE_STRUCTURE.md) - Explanation of modular structure
 - [DEPLOYMENT.md](DEPLOYMENT.md) - Deployment with Kamal (auto-created in new apps)
 - [agents.md](agents.md) - Instructions for AI coding assistants

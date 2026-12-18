@@ -1,0 +1,29 @@
+---
+name: CI
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Fragments and tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: spinel-coop/setup-rv@789f43073788bc826ed91610498297012e8e6438 # main on 2026-11-25
+        with:
+          ruby-version: current
+      - name: Validate changelog fragments
+        run: script/semver/fragments
+      - name: Run the tests
+        run: rake test

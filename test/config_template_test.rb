@@ -1,14 +1,16 @@
 require "minitest/autorun"
 require "yaml"
+require_relative "../script/semver/semver"
 
 TEMPLATE_ROOT = File.expand_path("..", __dir__) unless defined?(TEMPLATE_ROOT)
 
 class ConfigRecorder
-  attr_reader :files, :commands
+  attr_reader :files, :commands, :environments
 
   def initialize
     @files = {}
     @commands = []
+    @environments = []
   end
 
   def say(*); end
@@ -18,6 +20,11 @@ class ConfigRecorder
   end
 
   def append_to_file(*); end
+
+  #: (String, **untyped) -> void
+  def environment(data, **)
+    @environments << data
+  end
 
   def create_file(path, content = nil, **options)
     @files[path] = { content: content, options: options }
@@ -75,6 +82,12 @@ class ConfigTemplateTest < Minitest::Test
 
   def test_dependabot_overwrites_the_rails_generated_file
     assert_equal true, dependabot_file[:options][:force]
+  end
+
+  def test_config_records_the_template_version_from_the_version_file
+    version = Semver::Stamp.version_in(File.read(File.expand_path("../VERSION", __dir__)))
+
+    assert_equal [ %(config.x.template_version = "#{version}") ], recorder.environments
   end
 
   private
