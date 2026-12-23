@@ -13,6 +13,10 @@ class ConfigRecorder
 
   def say(*); end
 
+  def app_name
+    "sample_app"
+  end
+
   def run(command, **)
     @commands << command
   end
@@ -75,6 +79,25 @@ class ConfigTemplateTest < Minitest::Test
 
   def test_dependabot_overwrites_the_rails_generated_file
     assert_equal true, dependabot_file[:options][:force]
+  end
+
+  def test_config_does_not_link_into_the_dotfiles
+    refute recorder.commands.any? { |command| command.include?("dotfiles") }
+  end
+
+  def test_config_creates_a_real_agents_md
+    content = recorder.files.fetch("AGENTS.md")[:content]
+
+    assert_includes content, "sample_app"
+    [ "What this is", "Domain", "Commands", "Gotchas" ].each { |heading| assert_includes content, "## #{heading}\n" }
+  end
+
+  def test_config_agents_md_names_no_personal_path
+    refute_match(/dotfiles|\/Users\//, recorder.files.fetch("AGENTS.md")[:content])
+  end
+
+  def test_config_links_claude_md_to_agents_md
+    assert_includes recorder.commands, "ln -sf AGENTS.md CLAUDE.md"
   end
 
   private

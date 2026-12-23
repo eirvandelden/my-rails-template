@@ -141,7 +141,7 @@ The template creates two default users:
 - [UPGRADING.md](UPGRADING.md) - Versioned template upgrades
 - [TEMPLATE_STRUCTURE.md](TEMPLATE_STRUCTURE.md) - Explanation of modular structure
 - [DEPLOYMENT.md](DEPLOYMENT.md) - Deployment with Kamal (auto-created in new apps)
-- [agents.md](agents.md) - Instructions for AI coding assistants
+- [AGENTS.md](AGENTS.md) - Instructions for AI coding assistants
 
 ## Technology Stack
 

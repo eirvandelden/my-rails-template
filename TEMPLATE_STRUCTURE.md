@@ -28,7 +28,8 @@ my-rails-template/
 │   ├── deployment.rb             # Kamal setup
 │   ├── seeds.rb                  # Database seeds
 │   └── finish.rb                 # Final steps & success message
-├── agents.md -> ~/Developer/dotfiles/AGENTS.md  # Symlink
+├── AGENTS.md                      # Instructions for AI coding assistants
+├── CLAUDE.md -> AGENTS.md         # Relative symlink
 ├── README.md                      # Documentation
 └── DEPLOYMENT.md                  # Deployment guide
 ```
@@ -180,19 +181,8 @@ Important: This is still a **standard Rails template**, not an interactive one.
 
 The template applies all features automatically in sequence. Users customize by editing the template files before running it, not during execution.
 
-## agents.md Symlink
+## AGENTS.md and CLAUDE.md
 
-The `agents.md` file is now a symlink to `~/Developer/dotfiles/AGENTS.md`:
+`template/config.rb` writes a real `AGENTS.md` into the generated app. It holds the headings What this is, Domain, Commands and Gotchas, for the owner to fill in.
 
-```bash
-agents.md -> /Users/etienne.vandelden/Developer/dotfiles/AGENTS.md
-```
-
-This means:
-
-- Changes to `~/Developer/dotfiles/AGENTS.md` automatically appear here
-- Single source of truth for AI agent instructions
-- No duplication or sync issues
-- Part of your dotfiles management system
-
-The symlink is created in the repository but will work correctly on your system since it points to your dotfiles location.
+`CLAUDE.md` is a relative symlink to `AGENTS.md` (`ln -sf AGENTS.md CLAUDE.md`), so it works in a clone and in a worktree. Nothing in the generated app links outside the app.

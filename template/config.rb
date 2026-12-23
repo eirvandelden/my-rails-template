@@ -1,8 +1,31 @@
 # Configuration files
 
-# Create symlink to agents.md from dotfiles
-say "🔗 Creating agents.md symlink...", :blue
-run "ln -sf ~/Developer/dotfiles/AGENTS.md agents.md"
+# AGENTS.md is the app's own instructions for AI coding assistants; CLAUDE.md links to it relatively
+create_file "AGENTS.md", <<~MARKDOWN, force: true
+  # #{app_name}
+
+  ## What this is
+
+  Describe in one or two sentences what #{app_name} does and who uses it.
+
+  ## Domain
+
+  List the main nouns of #{app_name} (models, jobs, engines) and how they relate.
+
+  ## Commands
+
+  ```bash
+  bin/setup
+  bin/rails test
+  bin/rubocop
+  ```
+
+  ## Gotchas
+
+  Note anything an agent gets wrong here: conventions, traps, and files that are generated.
+MARKDOWN
+run "ln -sf AGENTS.md CLAUDE.md"
+say "  ✓ Created AGENTS.md and linked CLAUDE.md to it", :green
 
 # RuboCop rules come from the rubocop-eirvandelden gem; force replaces the file rails new generates
 create_file ".rubocop.yml", <<~YAML, force: true
