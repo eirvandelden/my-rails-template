@@ -28,6 +28,8 @@ my-rails-template/
 │   ├── deployment.rb             # Kamal setup
 │   ├── seeds.rb                  # Database seeds
 │   └── finish.rb                 # Final steps & success message
+├── AGENTS.md                      # Instructions for AI coding assistants
+├── CLAUDE.md -> AGENTS.md         # Relative symlink
 ├── README.md                      # Documentation
 └── DEPLOYMENT.md                  # Deployment guide
 ```
