@@ -55,7 +55,7 @@ say "✅ I18n support (en, nl, it)", :white
 say "✅ RuboCop configuration", :white
 say "✅ ESLint and Stylelint configuration", :white
 say "✅ Kamal deployment ready", :white
-say "✅ agents.md for AI assistance", :white
+say "✅ AGENTS.md and CLAUDE.md for AI assistance", :white
 say "✅ Enhanced test helpers", :white
 say ""
 say "🎊 Happy coding!", :magenta
