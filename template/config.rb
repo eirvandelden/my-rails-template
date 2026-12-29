@@ -1,5 +1,10 @@
 # Configuration files
 
+# Record which template version generated the app
+template_version = File.read(File.expand_path("../VERSION", __dir__)).strip
+environment %(config.x.template_version = "#{template_version}")
+say "  ✓ Recorded template version #{template_version}", :green
+
 # AGENTS.md is the app's own instructions for AI coding assistants; CLAUDE.md links to it relatively
 create_file "AGENTS.md", <<~MARKDOWN, force: true
   # #{app_name}
